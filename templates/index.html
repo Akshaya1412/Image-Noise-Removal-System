@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClarityMRI - Advanced Image Denoising</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-brain"></i>
+            <span>ClarityMRI</span>
+        </div>
+        <nav>
+            <a href="#" class="active">Denoise</a>
+            <a href="#">Technology</a>
+            <a href="#">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <h1> Medical Image <span>Noise Removal</span></h1>
+            <p>Restore diagnostic clarity to MRI scans instantly. Our advanced Non-Local Means algorithm removes noise while seamlessly preserving critical tissue boundaries and structural features.</p>
+        </section>
+
+        <section class="workspace glass-panel">
+            <div class="controls-panel">
+                <h3><i class="fa-solid fa-sliders"></i> Denoising Controls</h3>
+                
+                <form id="upload-form">
+                    <div class="form-group file-upload-group">
+                        <label for="image-upload" class="file-upload-label" id="drop-area">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span id="file-name">Drag & drop or Click to Upload MRI</span>
+                        </label>
+                        <input type="file" id="image-upload" name="image" accept="image/*" required>
+                    </div>
+
+                    <div class="form-group slider-group">
+                        <label for="strength-slider">
+                            Noise Removal Strength <span id="strength-val" class="badge">10</span>
+                        </label>
+                        <input type="range" id="strength-slider" name="strength" min="1" max="30" value="10">
+                        <small>Higher values remove more noise but may blur subtle details.</small>
+                    </div>
+
+                    <div class="form-group slider-group">
+                        <label for="detail-slider">
+                            Detail Preservation <span id="detail-val" class="badge">10</span>
+                        </label>
+                        <input type="range" id="detail-slider" name="detail" min="1" max="30" value="10">
+                        <small>Higher values protect color/luminance edges aggressively.</small>
+                    </div>
+
+                    <button type="submit" id="process-btn" class="primary-btn">
+                        <span>Process Image</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                    
+                    <div id="loading" class="hidden">
+                        <div class="spinner"></div>
+                        <p>Processing image...</p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="visualization-panel">
+                <div class="image-container empty" id="image-container">
+                    <div class="placeholder-text">
+                        <i class="fa-regular fa-image"></i>
+                        <p>Upload an image and hit process to see the results here.</p>
+                    </div>
+                    
+                    <!-- This will be active after processing -->
+                    <div class="comparison-slider hidden" id="comparison-slider">
+                        <div class="image-label original-label">Original</div>
+                        <img id="original-image" src="" alt="Original MRI">
+                        
+                        <div class="image-wrapper-processed" id="processed-wrapper">
+                            <div class="image-label processed-label">Processed</div>
+                            <img id="processed-image" src="" alt="Processed MRI">
+                        </div>
+                        
+                        <div class="slider-handle" id="slider-handle">
+                            <i class="fa-solid fa-arrows-left-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
